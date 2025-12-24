@@ -1,0 +1,28 @@
+{
+  "log_level": "info",
+  "media_player_entity": "media_player.salon",
+  "wled_entities": [
+    "light.wled_chambre",
+    "light.wled_salon"
+  ],
+  "alarms": [
+    {
+      "name": "Réveil Semaine",
+      "time": "07:00",
+      "days": ["lundi", "mardi", "mercredi", "jeudi", "vendredi"],
+      "enabled": true,
+      "sunrise_duration": 30,
+      "sound": "/share/sounds/nature/oiseaux.mp3",
+      "volume": 40
+    },
+    {
+      "name": "Réveil Week-end",
+      "time": "09:00",
+      "days": ["samedi", "dimanche"],
+      "enabled": true,
+      "sunrise_duration": 45,
+      "sound": "/share/sounds/nature/foret.mp3",
+      "volume": 30
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Smart Wake Up Assistant",
+  "version": "1.0.0",
+  "slug": "smart_wakeup",
+  "description": "Add-on intelligent pour gérer vos réveils avec simulation de lever de soleil (WLED) et sons de la nature",
+  "arch": ["aarch64", "amd64", "armhf", "armv7", "i386"],
+  "startup": "application",
+  "boot": "auto",
+  "init": false,
+  "hassio_api": true,
+  "hassio_role": "default",
+  "homeassistant_api": true,
+  "audio": true,
+  "host_network": false,
+  "ports": {
+    "8099/tcp": 8099
+  },
+  "ports_description": {
+    "8099/tcp": "Interface Web de configuration"
+  },
+  "options": {
+    "log_level": "info",
+    "media_player_entity": "media_player.speaker",
+    "wled_entities": [],
+    "alarms": []
+  },
+  "schema": {
+    "log_level": "list(debug|info|warning|error)?",
+    "media_player_entity": "str?",
+    "wled_entities": ["str"],
+    "alarms": [
+      {
+        "name": "str",
+        "time": "str",
+        "days": ["str"],
+        "enabled": "bool",
+        "sunrise_duration": "int(1,120)?",
+        "sound": "str?",
+        "volume": "int(0,100)?"
+      }
+    ]
+  },
+  "image": "ghcr.io/homeassistant/{arch}-addon-smart-wakeup"
+}
